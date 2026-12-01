@@ -1,0 +1,559 @@
+{
+  "id": "a0d880d9-0a24-4521-bfb8-f1651739770f",
+  "version": "2.0",
+  "name": "sprint4-IT",
+  "url": "https://parabank.parasoft.com",
+  "tests": [
+    {
+      "id": "b49a4e8a-6e7f-4761-bdd5-1c04a1617e3d",
+      "name": "Untitled",
+      "commands": []
+    },
+    {
+      "id": "203a5d2f-93d0-4d6c-96b9-afe2cfbc3796",
+      "name": "RegistrationTest.registerNewCustomer",
+      "commands": [
+        {
+          "id": "f5a077bf-3516-41f3-be78-83de0466ca8b",
+          "comment": "",
+          "command": "open",
+          "target": "/parabank/index.htm",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "19b42b00-f396-43e4-8afb-2ad35ad3937c",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "862x948",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "2440c4ee-5cf5-43b2-8b7c-df634ff29b2e",
+          "comment": "",
+          "command": "click",
+          "target": "linkText=Register",
+          "targets": [
+            [
+              "linkText=Register",
+              "linkText"
+            ],
+            [
+              "css=p:nth-child(3) > a",
+              "css:finder"
+            ],
+            [
+              "xpath=//a[contains(text(),'Register')]",
+              "xpath:link"
+            ],
+            [
+              "xpath=//div[@id='loginPanel']/p[2]/a",
+              "xpath:idRelative"
+            ],
+            [
+              "xpath=//a[contains(@href, 'register.htm')]",
+              "xpath:href"
+            ],
+            [
+              "xpath=//p[2]/a",
+              "xpath:position"
+            ],
+            [
+              "xpath=//a[contains(.,'Register')]",
+              "xpath:innerText"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "d95c77e4-2d80-476f-b070-075c0693e0db",
+          "comment": "",
+          "command": "click",
+          "target": "id=customer.firstName",
+          "targets": [
+            [
+              "id=customer.firstName",
+              "id"
+            ],
+            [
+              "name=customer.firstName",
+              "name"
+            ],
+            [
+              "css=#customer\\.firstName",
+              "css:finder"
+            ],
+            [
+              "xpath=//input[@id='customer.firstName']",
+              "xpath:attributes"
+            ],
+            [
+              "xpath=//form[@id='customerForm']/table/tbody/tr/td[2]/input",
+              "xpath:idRelative"
+            ],
+            [
+              "xpath=//td[2]/input",
+              "xpath:position"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "6f28eb19-4977-4630-9725-feefc509a157",
+          "comment": "",
+          "command": "type",
+          "target": "id=customer.firstName",
+          "targets": [
+            [
+              "id=customer.firstName",
+              "id"
+            ],
+            [
+              "name=customer.firstName",
+              "name"
+            ],
+            [
+              "css=#customer\\.firstName",
+              "css:finder"
+            ],
+            [
+              "xpath=//input[@id='customer.firstName']",
+              "xpath:attributes"
+            ],
+            [
+              "xpath=//form[@id='customerForm']/table/tbody/tr/td[2]/input",
+              "xpath:idRelative"
+            ],
+            [
+              "xpath=//td[2]/input",
+              "xpath:position"
+            ]
+          ],
+          "value": "Galychanyn"
+        },
+        {
+          "id": "081d44e8-e30b-49e6-a880-0d49f65a4e22",
+          "comment": "",
+          "command": "type",
+          "target": "id=customer.lastName",
+          "targets": [
+            [
+              "id=customer.lastName",
+              "id"
+            ],
+            [
+              "name=customer.lastName",
+              "name"
+            ],
+            [
+              "css=#customer\\.lastName",
+              "css:finder"
+            ],
+            [
+              "xpath=//input[@id='customer.lastName']",
+              "xpath:attributes"
+            ],
+            [
+              "xpath=//form[@id='customerForm']/table/tbody/tr[2]/td[2]/input",
+              "xpath:idRelative"
+            ],
+            [
+              "xpath=//tr[2]/td[2]/input",
+              "xpath:position"
+            ]
+          ],
+          "value": "Technatovych"
+        },
+        {
+          "id": "7ca9518c-c71e-48ef-b7d0-d8b031bbaf3d",
+          "comment": "",
+          "command": "type",
+          "target": "id=customer.address.street",
+          "targets": [
+            [
+              "id=customer.address.street",
+              "id"
+            ],
+            [
+              "name=customer.address.street",
+              "name"
+            ],
+            [
+              "css=#customer\\.address\\.street",
+              "css:finder"
+            ],
+            [
+              "xpath=//input[@id='customer.address.street']",
+              "xpath:attributes"
+            ],
+            [
+              "xpath=//form[@id='customerForm']/table/tbody/tr[3]/td[2]/input",
+              "xpath:idRelative"
+            ],
+            [
+              "xpath=//tr[3]/td[2]/input",
+              "xpath:position"
+            ]
+          ],
+          "value": "Borshchagivska"
+        },
+        {
+          "id": "8e0af161-76ae-40c6-9a51-1523ae16c504",
+          "comment": "",
+          "command": "type",
+          "target": "id=customer.address.city",
+          "targets": [
+            [
+              "id=customer.address.city",
+              "id"
+            ],
+            [
+              "name=customer.address.city",
+              "name"
+            ],
+            [
+              "css=#customer\\.address\\.city",
+              "css:finder"
+            ],
+            [
+              "xpath=//input[@id='customer.address.city']",
+              "xpath:attributes"
+            ],
+            [
+              "xpath=//form[@id='customerForm']/table/tbody/tr[4]/td[2]/input",
+              "xpath:idRelative"
+            ],
+            [
+              "xpath=//tr[4]/td[2]/input",
+              "xpath:position"
+            ]
+          ],
+          "value": "Kyiv"
+        },
+        {
+          "id": "365ae300-d486-4e61-8215-1d7478a895c5",
+          "comment": "",
+          "command": "type",
+          "target": "id=customer.address.state",
+          "targets": [
+            [
+              "id=customer.address.state",
+              "id"
+            ],
+            [
+              "name=customer.address.state",
+              "name"
+            ],
+            [
+              "css=#customer\\.address\\.state",
+              "css:finder"
+            ],
+            [
+              "xpath=//input[@id='customer.address.state']",
+              "xpath:attributes"
+            ],
+            [
+              "xpath=//form[@id='customerForm']/table/tbody/tr[5]/td[2]/input",
+              "xpath:idRelative"
+            ],
+            [
+              "xpath=//tr[5]/td[2]/input",
+              "xpath:position"
+            ]
+          ],
+          "value": "Kyiv city"
+        },
+        {
+          "id": "1d7cd989-d4b7-40ba-91db-df2c6ed0969d",
+          "comment": "",
+          "command": "type",
+          "target": "id=customer.address.zipCode",
+          "targets": [
+            [
+              "id=customer.address.zipCode",
+              "id"
+            ],
+            [
+              "name=customer.address.zipCode",
+              "name"
+            ],
+            [
+              "css=#customer\\.address\\.zipCode",
+              "css:finder"
+            ],
+            [
+              "xpath=//input[@id='customer.address.zipCode']",
+              "xpath:attributes"
+            ],
+            [
+              "xpath=//form[@id='customerForm']/table/tbody/tr[6]/td[2]/input",
+              "xpath:idRelative"
+            ],
+            [
+              "xpath=//tr[6]/td[2]/input",
+              "xpath:position"
+            ]
+          ],
+          "value": "03056"
+        },
+        {
+          "id": "e553a700-209d-41b2-94ca-c9d0b149e339",
+          "comment": "",
+          "command": "type",
+          "target": "id=customer.phoneNumber",
+          "targets": [
+            [
+              "id=customer.phoneNumber",
+              "id"
+            ],
+            [
+              "name=customer.phoneNumber",
+              "name"
+            ],
+            [
+              "css=#customer\\.phoneNumber",
+              "css:finder"
+            ],
+            [
+              "xpath=//input[@id='customer.phoneNumber']",
+              "xpath:attributes"
+            ],
+            [
+              "xpath=//form[@id='customerForm']/table/tbody/tr[7]/td[2]/input",
+              "xpath:idRelative"
+            ],
+            [
+              "xpath=//tr[7]/td[2]/input",
+              "xpath:position"
+            ]
+          ],
+          "value": "0112233445"
+        },
+        {
+          "id": "773a3ee5-38b7-4cf9-a1d3-fa2b2ea34e68",
+          "comment": "",
+          "command": "type",
+          "target": "id=customer.ssn",
+          "targets": [
+            [
+              "id=customer.ssn",
+              "id"
+            ],
+            [
+              "name=customer.ssn",
+              "name"
+            ],
+            [
+              "css=#customer\\.ssn",
+              "css:finder"
+            ],
+            [
+              "xpath=//input[@id='customer.ssn']",
+              "xpath:attributes"
+            ],
+            [
+              "xpath=//form[@id='customerForm']/table/tbody/tr[8]/td[2]/input",
+              "xpath:idRelative"
+            ],
+            [
+              "xpath=//tr[8]/td[2]/input",
+              "xpath:position"
+            ]
+          ],
+          "value": "1112223333"
+        },
+        {
+          "id": "e447386d-a779-47bd-b9d2-298823d27516",
+          "comment": "",
+          "command": "type",
+          "target": "id=customer.username",
+          "targets": [
+            [
+              "id=customer.username",
+              "id"
+            ],
+            [
+              "name=customer.username",
+              "name"
+            ],
+            [
+              "css=#customer\\.username",
+              "css:finder"
+            ],
+            [
+              "xpath=//input[@id='customer.username']",
+              "xpath:attributes"
+            ],
+            [
+              "xpath=//form[@id='customerForm']/table/tbody/tr[10]/td[2]/input",
+              "xpath:idRelative"
+            ],
+            [
+              "xpath=//tr[10]/td[2]/input",
+              "xpath:position"
+            ]
+          ],
+          "value": "gal_te4rc_888890"
+        },
+        {
+          "id": "8ace6f78-21a2-4cf2-8275-bb0330c101bc",
+          "comment": "",
+          "command": "type",
+          "target": "id=customer.password",
+          "targets": [
+            [
+              "id=customer.password",
+              "id"
+            ],
+            [
+              "name=customer.password",
+              "name"
+            ],
+            [
+              "css=#customer\\.password",
+              "css:finder"
+            ],
+            [
+              "xpath=//input[@id='customer.password']",
+              "xpath:attributes"
+            ],
+            [
+              "xpath=//form[@id='customerForm']/table/tbody/tr[11]/td[2]/input",
+              "xpath:idRelative"
+            ],
+            [
+              "xpath=//tr[11]/td[2]/input",
+              "xpath:position"
+            ]
+          ],
+          "value": "!LoveTech"
+        },
+        {
+          "id": "377e98bc-d81e-4d58-b4dd-94b6f4b96cf2",
+          "comment": "",
+          "command": "type",
+          "target": "id=repeatedPassword",
+          "targets": [
+            [
+              "id=repeatedPassword",
+              "id"
+            ],
+            [
+              "name=repeatedPassword",
+              "name"
+            ],
+            [
+              "css=#repeatedPassword",
+              "css:finder"
+            ],
+            [
+              "xpath=//input[@id='repeatedPassword']",
+              "xpath:attributes"
+            ],
+            [
+              "xpath=//form[@id='customerForm']/table/tbody/tr[12]/td[2]/input",
+              "xpath:idRelative"
+            ],
+            [
+              "xpath=//tr[12]/td[2]/input",
+              "xpath:position"
+            ]
+          ],
+          "value": "!LoveTech"
+        },
+        {
+          "id": "2aacc8c9-e4ea-41c3-b0ef-0f96648c9dc7",
+          "comment": "",
+          "command": "click",
+          "target": "css=td > .button",
+          "targets": [
+            [
+              "css=td > .button",
+              "css:finder"
+            ],
+            [
+              "xpath=//input[@value='Register']",
+              "xpath:attributes"
+            ],
+            [
+              "xpath=//form[@id='customerForm']/table/tbody/tr[13]/td[2]/input",
+              "xpath:idRelative"
+            ],
+            [
+              "xpath=//tr[13]/td[2]/input",
+              "xpath:position"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "command": "verifyText",
+          "target": "css=#rightPanel > p",
+          "value": "Your account was created successfully. You are now logged in.",
+          "id": "e7bb5b72-1b48-46fd-a5b3-d91c5d44b20e",
+          "fallbackTargets": [
+            [
+              "css=#rightPanel > p",
+              "css:finder"
+            ],
+            [
+              "xpath=(//div[@id='rightPanel']/p)[1]",
+              "xpath:idRelative"
+            ],
+            [
+              "xpath=//p[contains(.,'Your account was created successfully. You are now logged in.')]",
+              "xpath:innerText"
+            ]
+          ]
+        },
+        {
+          "command": "verifyText",
+          "target": "linkText=Log Out",
+          "value": "Log Out",
+          "id": "cab6e763-4190-4c8e-a643-35ee2c21216f",
+          "fallbackTargets": [
+            [
+              "linkText=Log Out",
+              "linkText"
+            ],
+            [
+              "css=li:nth-of-type(8) > a",
+              "css:finder"
+            ],
+            [
+              "xpath=(//a[contains(text(),'Log Out')])[1]",
+              "xpath:link"
+            ],
+            [
+              "xpath=(//div[@id='leftPanel']/ul/li[8]/a)[1]",
+              "xpath:idRelative"
+            ],
+            [
+              "xpath=(//a[contains(@href, 'logout.htm')])[1]",
+              "xpath:href"
+            ],
+            [
+              "xpath=//a[contains(.,'Log Out')]",
+              "xpath:innerText"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "be4cb1b1-b8ed-4ad4-be84-0b073a935c46",
+      "name": "Default Suite",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 300,
+      "tests": [
+        "b49a4e8a-6e7f-4761-bdd5-1c04a1617e3d"
+      ]
+    }
+  ],
+  "urls": [],
+  "plugins": []
+}
