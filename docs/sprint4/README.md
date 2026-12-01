@@ -65,7 +65,7 @@ UI-тести (`-DexcludedGroups=none`) на demo ParaBank, стан 01.12.2026:
 - `*.txt` — підсумок по класу і трасування падінь;
 - `TEST-*.xml` — кожен запуск з назвою `@DisplayName` і часом.
 
-Тека `target/` не комітиться (`.gitignore`).
+Тека `target/` не комітиться (`.gitignore`). Протокол підсумкового прогону — `docs/surefire-summary.md`.
 
 ## Структура
 
@@ -78,9 +78,11 @@ sprint4/
 │   ├── coverage-matrix.md      # BL-вимога → правило → тест → автор → рецензент
 │   ├── ui-scenarios.md         # TC спринта 3 → кроки, локатори, очікування
 │   ├── defect-drafts.md        # MOD-01 … MOD-06 (модуль), BUG-024 (demo)
+│   ├── surefire-summary.md     # протокол запуску: дата, команда, середовище, підсумок, червоні тести → звіти
 │   └── attachments/            # вкладення до звітів
 ├── selenium-ide/
-│   └── sprint4-IT.side         # проєкт Selenium IDE
+│   ├── sprint4-IT.side         # проєкт Selenium IDE 4 (TC-004)
+│   └── export/                 # експорт Java JUnit (чернетка, Maven не збирає)
 └── src/
     ├── main/java/ua/kpi/tzyapz/finkit/    # модуль v1 (не змінюється)
     └── test/java/ua/kpi/tzyapz/finkit/
