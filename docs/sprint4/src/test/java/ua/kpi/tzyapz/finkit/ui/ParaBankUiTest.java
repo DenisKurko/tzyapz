@@ -1,4 +1,4 @@
-package ua.kpi.tzyapz.finkit;
+package ua.kpi.tzyapz.finkit.ui;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -30,7 +30,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * (TC-004, TC-005, TC-013, TC-014, TC-016, TC-018, TC-020, TC-024, TC-026, TC-028).
  * <p>
  * Запуск: {@code mvn test -DexcludedGroups=none -Dtest=ParaBankUiTest}
- * (опціонально {@code -Dheadless=true} для headless-режиму).
+ * За замовчуванням браузер headless; показати вікно (демо): {@code -Dheadless=false}.
  */
 @Tag("ui")
 @DisplayName("ФінКит — UI-тести ParaBank (Selenium WebDriver)")
@@ -46,7 +46,7 @@ class ParaBankUiTest {
     @BeforeEach
     void setUp() {
         ChromeOptions options = new ChromeOptions();
-        if (Boolean.parseBoolean(System.getProperty("headless", "false"))) {
+        if (Boolean.parseBoolean(System.getProperty("headless", "true"))) {
             options.addArguments("--headless=new");
         }
         options.addArguments("--window-size=1280,900");

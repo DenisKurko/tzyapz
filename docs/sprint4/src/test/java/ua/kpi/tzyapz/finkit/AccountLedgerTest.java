@@ -5,19 +5,25 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 import static org.junit.jupiter.api.Assertions.assertAll;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Юніт-тести книги обліку рахунку: BL-70 (внесення, зняття, овердрафт), BL-75 (склад і порядок історії),
  * BL-80 (реакція на null).
- * Автори: Лук'яненко Арсеній (ТА) — BL-75, BL-80; Майоров Антон (АО) — BL-70. Спринт 4.
+ * Автори: Лук'яненко Арсеній (ТА) — BL-75, BL-80; Прудиус Олександр (ІТ) — BL-70;
+ * Майоров Антон (АО) — BL-70. Спринт 4.
  */
 @Tag("unit")
 @DisplayName("AccountLedger — BL-70, BL-75, BL-80")
@@ -30,6 +36,7 @@ class AccountLedgerTest {
         ledger = new AccountLedger();
     }
 
+    // На v1 червоний: MOD-03
     @Test
     @DisplayName("BL-75: історія від найстарішої операції, відхилені операції не записуються")
     void historyPreservesOldestFirstOrderAndExcludesRejected() {
@@ -74,6 +81,48 @@ class AccountLedgerTest {
         );
     }
 
+    // ---------- Автор: Прудиус Олександр (ІТ), спринт 4 (перенесено з гілки IT-sprint4) ----------
+
+    @Test
+    @DisplayName("BL-70: новостворений рахунок має баланс 0.00 (scale 2) та порожню історію")
+    void newLedgerHasZeroBalanceAndEmptyHistory() {
+        AccountLedger ledger = new AccountLedger();
+
+        assertEquals(new BigDecimal("0.00"), ledger.balance());
+        assertEquals(2, ledger.balance().scale());
+        assertTrue(ledger.history().isEmpty());
+    }
+
+    @ParameterizedTest(name = "BL-70: внесення {0} збільшує баланс зі шкалою 2 за HALF_UP")
+    @CsvSource({
+        "0.01, 0.01",
+        "100.50, 100.50",
+        "10.005, 10.01"
+    })
+    @DisplayName("BL-70: внесення збільшує баланс, округлення HALF_UP до копійок")
+    void depositIncreasesBalanceAndRoundsHalfUp(String in, String out) {
+        AccountLedger ledger = new AccountLedger();
+
+        ledger.deposit(new BigDecimal(in));
+        assertEquals(new BigDecimal(out), ledger.balance());
+        assertEquals(2, ledger.balance().scale());
+    }
+
+    // На v1 червоний: MOD-04
+    @Test
+    @DisplayName("BL-70: часткове зняття 100.00 → 59.75 та зняття рівно до нуля 59.75 → 0.00")
+    void withdrawWithinAndAtExactBalanceSucceeds() {
+        AccountLedger ledger = new AccountLedger();
+        ledger.deposit(new BigDecimal("100.00"));
+
+        ledger.withdraw(new BigDecimal("40.25"));
+        assertEquals(new BigDecimal("59.75"), ledger.balance());
+
+        assertDoesNotThrow(() -> ledger.withdraw(new BigDecimal("59.75")),
+                "зняття суми, що дорівнює балансу, дозволене (amount ≤ balance)");
+        assertEquals(new BigDecimal("0.00"), ledger.balance());
+    }
+
     // ---------- Автор: Майоров Антон (АО), спринт 4 ----------
 
     @Test
@@ -108,6 +157,28 @@ class AccountLedgerTest {
                 () -> assertThrows(IllegalArgumentException.class, () -> ledger.withdraw(value), "withdraw"),
                 () -> assertEquals(new BigDecimal("50.00"), ledger.balance(), "баланс не змінився"),
                 () -> assertEquals(historyBefore, ledger.history(), "історія не змінилась")
+        );
+    }
+
+    @Test
+    @DisplayName("BL-70: послідовність внесення і двох знять — баланс 199.50, balanceAfter кожного запису узгоджений")
+    void depositAndWithdrawSequenceKeepsBalanceConsistent() {
+        // arrange
+        ledger.deposit(new BigDecimal("500.00"));
+        ledger.withdraw(new BigDecimal("200.00"));
+
+        // act
+        ledger.withdraw(new BigDecimal("100.50"));
+
+        // assert: порядок історії перевіряє рядок 19 (BL-75), тут — лише значення
+        Set<BigDecimal> balancesAfter = ledger.history().stream()
+                .map(LedgerEntry::balanceAfter)
+                .collect(Collectors.toSet());
+        assertAll(
+                () -> assertEquals(new BigDecimal("199.50"), ledger.balance()),
+                () -> assertEquals(3, ledger.history().size()),
+                () -> assertEquals(Set.of(new BigDecimal("500.00"), new BigDecimal("300.00"),
+                        new BigDecimal("199.50")), balancesAfter)
         );
     }
 }

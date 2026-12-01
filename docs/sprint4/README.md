@@ -17,16 +17,21 @@
 
 ## Збирання і запуск
 
-Усі команди виконуються з теки `sprint4/`, де лежить `pom.xml`:
+Усі команди виконуються з теки `docs/sprint4/`, де лежить `pom.xml`:
 
 ```bash
 git clone <url-репозиторію>
-cd <репозиторій>/sprint4
+cd <репозиторій>/docs/sprint4
 mvn clean test                                   # усі юніт-тести (тег ui виключено в pom.xml)
 mvn test -Dtest=LoanCalculatorTest               # один клас
 mvn test -Dtest='LoanCalculatorTest#monthlyPaymentOutOfBoundsThrows'   # один метод
 mvn test -DexcludedGroups=none                   # юніт- і UI-тести разом
+mvn test -DexcludedGroups=none -Dtest=ParaBankUiTest                    # лише UI-тести (headless)
+mvn test -DexcludedGroups=none -Dtest='ParaBankUiTest#registerNewCustomer' -Dheadless=false   # один UI-тест з вікном браузера
 ```
+
+UI-тести працюють з публічним demo https://parabank.parasoft.com/parabank/ і потребують інтернету та Chrome.
+Кожен тест реєструє нового клієнта з унікальним логіном (до 20 символів, латиницею).
 
 ## Очікуваний результат на модулі v1
 
@@ -39,6 +44,9 @@ mvn test -DexcludedGroups=none                   # юніт- і UI-тести р
 | `LoanCalculatorTest.monthlyPaymentCalculatesAndRoundsHalfUp` (2 набори) | BL-10 | MOD-02 |
 | `LoanCalculatorTest.totalInterestMatchesTestPlanControlExample` | BL-20 | MOD-02 |
 | `AccountLedgerTest.historyPreservesOldestFirstOrderAndExcludesRejected` | BL-75 | MOD-03 |
+| `AccountLedgerTest.withdrawWithinAndAtExactBalanceSucceeds` | BL-70 | MOD-04 |
+| `TransferValidatorTest.validateAllowsValidAndBoundaryTransfers` (набір 50 000.00) | BL-40 | MOD-05 |
+| `TransferValidatorTest.validateChecksBothIbansFormatOffline` | BL-50 | MOD-06 |
 
 Звіти про дефекти: `docs/defect-drafts.md`.
 
@@ -61,13 +69,18 @@ sprint4/
 ├── docs/
 │   ├── coverage-matrix.md      # BL-вимога → правило → тест → автор → рецензент
 │   ├── ui-scenarios.md         # TC спринта 3 → кроки, локатори, очікування
-│   └── defect-drafts.md        # звіти про дефекти модуля MOD-xx
+│   └── defect-drafts.md        # звіти про дефекти модуля MOD-01 … MOD-06
+├── selenium-ide/
+│   └── sprint4-IT.side         # проєкт Selenium IDE
 └── src/
     ├── main/java/ua/kpi/tzyapz/finkit/    # модуль v1 (не змінюється)
     └── test/java/ua/kpi/tzyapz/finkit/
         ├── ExampleTest.java               # зразок із пакета модуля
-        ├── LoanCalculatorTest.java
-        └── AccountLedgerTest.java
+        ├── LoanCalculatorTest.java        # BL-10, BL-20, BL-30, BL-80
+        ├── TransferValidatorTest.java     # BL-40, BL-50, BL-60
+        ├── AccountLedgerTest.java         # BL-70, BL-75, BL-80
+        └── ui/
+            └── ParaBankUiTest.java        # WebDriver, @Tag("ui"): TC-004 … TC-028
 ```
 
 ## Автори тестів
@@ -76,8 +89,8 @@ sprint4/
 
 | Роль | ПІБ | Тести (рядки матриці) |
 |---|---|---|
-| Керівник тестування (КТ) | `<ПІБ>` | 11, 12, 13 |
+| Керівник тестування (КТ) | `<ПІБ>` | — |
 | Тест-аналітик (ТА) | Лук'яненко Арсеній | 1, 2, 3, 19, 20 |
-| Інженер з тестування (ІТ) | `<ПІБ>` | 14, 15, 16, 21, 24 |
-| Скрам-майстер / рецензент (СМ) | `<ПІБ>` | 7, 8, 9, 10, 22 |
-| Аудитор-опонент (АО) | Майоров Антон | 4, 5, 6, 17, 18, 23 |
+| Інженер з тестування (ІТ) | Прудиус Олександр | 14, 15, 16; `ParaBankUiTest`; `sprint4-IT.side` |
+| Скрам-майстер / рецензент (СМ) | `<ПІБ>` | — |
+| Аудитор-опонент (АО) | Майоров Антон | 4–13, 17, 18, 21, 22, 23 |

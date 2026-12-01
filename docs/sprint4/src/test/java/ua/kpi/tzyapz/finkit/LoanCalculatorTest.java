@@ -17,7 +17,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 /**
  * Юніт-тести кредитного калькулятора: BL-10 (щомісячний платіж), BL-20 (переплата),
  * BL-30 (межі параметрів), BL-80 (null-аргументи). Очікувані значення обчислені за формулою SRS 1.1.
- * Автори: Лук'яненко Арсеній (ТА); Майоров Антон (АО) — межі поза діапазоном, null, контрольний приклад BL-20.
+ * Автори: Лук'яненко Арсеній (ТА); Майоров Антон (АО) — межі поза діапазоном, null, переплата BL-20.
  * Спринт 4.
  */
 @Tag("unit")
@@ -31,6 +31,7 @@ class LoanCalculatorTest {
         calc = new LoanCalculator();
     }
 
+    // На v1 червоний (2 набори): MOD-02
     @ParameterizedTest(name = "BL-10: P={0}, r={1}, n={2} → A={3}")
     @CsvSource({
             "100000.00, 12, 12, 8884.88",
@@ -61,6 +62,7 @@ class LoanCalculatorTest {
         assertEquals(new BigDecimal(expected), actual);
     }
 
+    // На v1 червоний (3 набори з n = 3): MOD-01
     @ParameterizedTest(name = "BL-30: межа приймається — P={0}, r={1}, n={2}")
     @CsvSource({
             "1000.00, 5, 3",
@@ -153,5 +155,22 @@ class LoanCalculatorTest {
 
         // assert — на v1 червоний: MOD-02
         assertEquals(expected, actual);
+    }
+
+    @Test
+    @DisplayName("BL-20: переплата віднімає саме P — сума без копійок 1000 → 66.20 зі шкалою 2")
+    void totalInterestSubtractsPrincipalExactly() {
+        // arrange: r = 12 % (i = 0.01 точно) і n = 12 — поза зоною MOD-01 і MOD-02;
+        // A = 88.85 за BL-10, переплата = 88.85 · 12 − 1000 = 66.20
+        BigDecimal principal = new BigDecimal("1000");
+
+        // act
+        BigDecimal actual = calc.totalInterest(principal, new BigDecimal("12"), 12);
+
+        // assert
+        assertAll(
+                () -> assertEquals(new BigDecimal("66.20"), actual),
+                () -> assertEquals(2, actual.scale(), "результат має рівно два знаки після коми")
+        );
     }
 }

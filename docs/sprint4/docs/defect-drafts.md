@@ -85,3 +85,86 @@ Priority P3: інших тестів не блокує.
 
 ### Environment
 модуль `ua.kpi.tzyapz.finkit` v1.0.0; JDK 17.0.21.1; Maven 3.9.16
+
+---
+
+## MOD-04 — Зняття суми, що дорівнює балансу, відхиляється як овердрафт
+
+**Severity:** Normal · **Priority:** P3 · **Status:** New
+**Linked:** тест `AccountLedgerTest.withdrawWithinAndAtExactBalanceSucceeds`; вимога BL-70
+**Reporter:** Прудиус О. (ІТ); доповнено за шаблоном — Майоров А. (АО)
+
+### Description
+BL-70: `withdraw(amount)` зменшує баланс; овердрафт заборонено, тобто зняття дозволене при amount ≤ balance.
+У коді перевірка `value.compareTo(balance) >= 0` відхиляє і випадок amount = balance, тому клієнт не може
+зняти всі кошти з рахунку. Зняття суми, меншої за баланс, і відмова при amount > balance працюють правильно.
+Severity Normal: межове значення недоступне, решта операцій працює.
+Priority P3: інших тестів не блокує.
+
+### Steps to reproduce
+1. `mvn test -Dtest='AccountLedgerTest#withdrawWithinAndAtExactBalanceSucceeds'`
+2. Вручну: `deposit(100.00)`, `withdraw(40.25)`, `withdraw(59.75)`
+
+### Actual result
+`IllegalStateException: Овердрафт заборонено: недостатньо коштів` на кроці `withdraw(59.75)`; баланс лишається 59.75
+
+### Expected result
+Зняття виконано, `balance()` = `0.00` (BL-70, amount ≤ balance)
+
+### Environment
+модуль `ua.kpi.tzyapz.finkit` v1.0.0; JDK 25.0.5.103, Windows 11 (перше виявлення); JDK 17, Linux (повторний прогін); Maven 3.9
+
+---
+
+## MOD-05 — Переказ рівно до денного ліміту 50 000 грн відхиляється
+
+**Severity:** Normal · **Priority:** P3 · **Status:** New
+**Linked:** тест `TransferValidatorTest.validateAllowsValidAndBoundaryTransfers` (набір 5); вимога BL-40
+
+### Description
+BL-40: переказ дозволено, якщо todaySpent + amount ≤ 50 000 грн (межа включно). У коді
+`todaySpent.add(amount).compareTo(DAILY_LIMIT) >= 0` додає DAILY_LIMIT_EXCEEDED і тоді, коли сума дорівнює
+рівно 50 000.00. Значення 49 999.99 дозволяється, 50 000.01 відхиляється — обидва правильно.
+Severity Normal: клієнт не може використати ліміт повністю, інші перекази працюють.
+Priority P3: інших тестів не блокує.
+
+### Steps to reproduce
+1. `mvn test -Dtest='TransferValidatorTest#validateAllowsValidAndBoundaryTransfers'`
+2. Вручну: `validate("UA213223130000026007233566001", "UA903052992990004149123456789", 10000.00, 60000.00, 40000.00)`
+
+### Actual result
+`[DAILY_LIMIT_EXCEEDED]`
+
+### Expected result
+`[]` — порожній перелік, переказ дозволено (40 000.00 + 10 000.00 = 50 000.00 ≤ 50 000)
+
+### Environment
+модуль `ua.kpi.tzyapz.finkit` v1.0.0; JDK 17; Maven 3.9; Linux
+
+---
+
+## MOD-06 — IBAN рахунку-одержувача не перевіряється
+
+**Severity:** Major · **Priority:** P3 · **Status:** New
+**Linked:** тест `TransferValidatorTest.validateChecksBothIbansFormatOffline`; вимога BL-50
+
+### Description
+BL-50: IBAN рахунку-джерела **та рахунку-одержувача** має відповідати українському формату («UA» + 27 цифр);
+інакше — INVALID_FROM_IBAN або INVALID_TO_IBAN. `validate` перевіряє лише `fromIban`; код INVALID_TO_IBAN
+не додається ніколи, тож переказ на рядок довільного вигляду вважається дозволеним.
+`isValidIban` сам по собі працює правильно.
+Severity Major: валідація пропускає переказ на недійсний рахунок — гроші можуть піти в нікуди.
+Priority P3: інших тестів не блокує.
+
+### Steps to reproduce
+1. `mvn test -Dtest='TransferValidatorTest#validateChecksBothIbansFormatOffline'`
+2. Вручну: `validate("UA213223130000026007233566001", "UA123", 100.00, 5000.00, 0.00)`
+
+### Actual result
+`[]` — переказ дозволено
+
+### Expected result
+`[INVALID_TO_IBAN]` (BL-50)
+
+### Environment
+модуль `ua.kpi.tzyapz.finkit` v1.0.0; JDK 17; Maven 3.9; Linux
