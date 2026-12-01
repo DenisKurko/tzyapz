@@ -168,3 +168,49 @@ Priority P3: інших тестів не блокує.
 
 ### Environment
 модуль `ua.kpi.tzyapz.finkit` v1.0.0; JDK 17; Maven 3.9; Linux
+
+---
+
+# Дефекти demo ParaBank, виявлені UI-тестами спринта 4
+
+Нумерація продовжує трекер спринта 3 (`docs/sprint3/bug-reports.md`, BUG-001 … BUG-023).
+Червоні UI-тести з уже зареєстрованими дефектами: TC-005 → BUG-016, TC-026 → BUG-012.
+
+## BUG-024 — Заявка на кредит завершується внутрішньою помилкою сервера (500)
+
+**Severity:** Major · **Priority:** P2 · **Status:** New
+**Linked:** тест `ParaBankUiTest.loanRequestWithTwentyPercentDownPaymentIsApproved` (TC-028); вимога F-110
+
+### Description
+F-110: клієнт подає заявку на кредит і отримує рішення (Approved / Denied) та, у разі схвалення, номер
+нового кредитного рахунку. 01.12.2026 будь-яка заявка на Request Loan завершується сторінкою
+«Error! An internal error has occurred and has been logged.»; запит `POST …/services_proxy/bank/requestLoan`
+повертає `500 Internal Server Error`. Рішення не виводиться, новий рахунок не створюється.
+Відтворено автотестом і вручну; результат однаковий для внеску 200.00 і 0.00, тобто не залежить від даних форми.
+09.11.2026 (спринт 3, Run 1) та сама заявка давала Status: Approved.
+Severity Major: функція заявки на кредит недоступна повністю; решта кабінету працює.
+Priority P2: блокує TC-028 і юзабіліті-кейс TC-041 (подання заявки на кредит).
+
+### Steps to reproduce
+1. Зареєструвати нового клієнта на https://parabank.parasoft.com/parabank/register.htm (латиниця, логін ≤ 20 символів)
+2. Accounts Overview — запам'ятати рахунок А, створений при реєстрації
+3. Request Loan: Loan Amount `1000.00`, Down Payment `200.00`, From account — рахунок А
+4. Apply Now
+5. Повторити кроки 3–4 з Down Payment `0.00`
+
+Автотест: `mvn test -DexcludedGroups=none -Dtest='ParaBankUiTest#loanRequestWithTwentyPercentDownPaymentIsApproved'`
+
+### Actual result
+Після кроків 4 і 5: «Error! An internal error has occurred and has been logged.»; у DevTools запит
+`requestLoan?customerId=34190&amount=1000&downPayment=200&fromAccountId=45756` — `500 Internal Server Error`
+(01.12.2026, 20:11:52 GMT). Автотест: `Замість рішення demo показало помилку: Error!`
+
+### Expected result
+«Loan Request Processed», Status: Approved і номер нового кредитного рахунку (F-110; кейс TC-028)
+
+### Environment
+https://parabank.parasoft.com/parabank/, стан на 01.12.2026; Chrome for Testing 158.0.8127.88 (автотест, Selenium Manager); Brave Origin 1.100.59, Chromium 158.0.8127.92 (ручне відтворення, DevTools); Linux (CachyOS)
+
+### Attachments
+- `docs/attachments/BUG-024-1.png` — сторінка після Apply Now
+- `docs/attachments/BUG-024-2.png` — DevTools, Network: `requestLoan` → 500

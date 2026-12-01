@@ -5,13 +5,8 @@
   "url": "https://parabank.parasoft.com",
   "tests": [
     {
-      "id": "b49a4e8a-6e7f-4761-bdd5-1c04a1617e3d",
-      "name": "Untitled",
-      "commands": []
-    },
-    {
       "id": "203a5d2f-93d0-4d6c-96b9-afe2cfbc3796",
-      "name": "RegistrationTest.registerNewCustomer",
+      "name": "TC-004 Реєстрація нового клієнта",
       "commands": [
         {
           "id": "f5a077bf-3516-41f3-be78-83de0466ca8b",
@@ -20,6 +15,14 @@
           "target": "/parabank/index.htm",
           "targets": [],
           "value": ""
+        },
+        {
+          "id": "62a98fe8-db16-4d3e-b075-4ed04d0b2f0a",
+          "comment": "унікальний логін ≤ 20 символів, латиницею (BUG-019, BUG-020)",
+          "command": "executeScript",
+          "target": "return 'gtide' + Date.now().toString().slice(-8)",
+          "targets": [],
+          "value": "login"
         },
         {
           "id": "19b42b00-f396-43e4-8afb-2ad35ad3937c",
@@ -67,37 +70,12 @@
           "value": ""
         },
         {
-          "id": "d95c77e4-2d80-476f-b070-075c0693e0db",
-          "comment": "",
-          "command": "click",
+          "id": "64bccb6c-2c8a-4aea-96de-c93d0da7a47a",
+          "comment": "форма реєстрації завантажена",
+          "command": "waitForElementVisible",
           "target": "id=customer.firstName",
-          "targets": [
-            [
-              "id=customer.firstName",
-              "id"
-            ],
-            [
-              "name=customer.firstName",
-              "name"
-            ],
-            [
-              "css=#customer\\.firstName",
-              "css:finder"
-            ],
-            [
-              "xpath=//input[@id='customer.firstName']",
-              "xpath:attributes"
-            ],
-            [
-              "xpath=//form[@id='customerForm']/table/tbody/tr/td[2]/input",
-              "xpath:idRelative"
-            ],
-            [
-              "xpath=//td[2]/input",
-              "xpath:position"
-            ]
-          ],
-          "value": ""
+          "targets": [],
+          "value": "10000"
         },
         {
           "id": "6f28eb19-4977-4630-9725-feefc509a157",
@@ -394,7 +372,7 @@
               "xpath:position"
             ]
           ],
-          "value": "gal_te4rc_888890"
+          "value": "${login}"
         },
         {
           "id": "8ace6f78-21a2-4cf2-8275-bb0330c101bc",
@@ -488,6 +466,14 @@
           "value": ""
         },
         {
+          "id": "0e7c38b1-0417-4979-a946-7c0a6a2b9afd",
+          "comment": "чекаємо результат реєстрації",
+          "command": "waitForElementVisible",
+          "target": "css=#rightPanel > p",
+          "targets": [],
+          "value": "10000"
+        },
+        {
           "command": "verifyText",
           "target": "css=#rightPanel > p",
           "value": "Your account was created successfully. You are now logged in.",
@@ -550,7 +536,7 @@
       "parallel": false,
       "timeout": 300,
       "tests": [
-        "b49a4e8a-6e7f-4761-bdd5-1c04a1617e3d"
+        "203a5d2f-93d0-4d6c-96b9-afe2cfbc3796"
       ]
     }
   ],

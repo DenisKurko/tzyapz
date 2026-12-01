@@ -48,7 +48,15 @@ UI-тести працюють з публічним demo https://parabank.paras
 | `TransferValidatorTest.validateAllowsValidAndBoundaryTransfers` (набір 50 000.00) | BL-40 | MOD-05 |
 | `TransferValidatorTest.validateChecksBothIbansFormatOffline` | BL-50 | MOD-06 |
 
-Звіти про дефекти: `docs/defect-drafts.md`.
+UI-тести (`-DexcludedGroups=none`) на demo ParaBank, стан 01.12.2026:
+
+| Червоний UI-тест | Тест-кейс | Звіт |
+|---|---|---|
+| `ParaBankUiTest.emptyLastNameShowsErrorAndKeepsValues` | TC-005 (U-20) | BUG-016 (спринт 3) |
+| `ParaBankUiTest.searchByDateRange` | TC-026 (F-90) | BUG-012 (спринт 3) |
+| `ParaBankUiTest.loanRequestWithTwentyPercentDownPaymentIsApproved` | TC-028 (F-110) | BUG-024 |
+
+Звіти про дефекти модуля і нові дефекти demo: `docs/defect-drafts.md`; вкладення — `docs/attachments/`.
 
 ## Звіти Surefire
 
@@ -69,7 +77,8 @@ sprint4/
 ├── docs/
 │   ├── coverage-matrix.md      # BL-вимога → правило → тест → автор → рецензент
 │   ├── ui-scenarios.md         # TC спринта 3 → кроки, локатори, очікування
-│   └── defect-drafts.md        # звіти про дефекти модуля MOD-01 … MOD-06
+│   ├── defect-drafts.md        # MOD-01 … MOD-06 (модуль), BUG-024 (demo)
+│   └── attachments/            # вкладення до звітів
 ├── selenium-ide/
 │   └── sprint4-IT.side         # проєкт Selenium IDE
 └── src/
