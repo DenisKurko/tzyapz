@@ -17,8 +17,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 /**
  * Юніт-тести кредитного калькулятора: BL-10 (щомісячний платіж), BL-20 (переплата),
  * BL-30 (межі параметрів), BL-80 (null-аргументи). Очікувані значення обчислені за формулою SRS 1.1.
- * Автори: Лук'яненко Арсеній (ТА); Майоров Антон (АО) — межі поза діапазоном, null, переплата BL-20.
- * Спринт 4.
+ * Автори: Лук'яненко Арсеній (ТА); Майоров Антон (АО) — межі поза діапазоном, null, контрольний приклад BL-20;
+ * Пузіков Костянтин (СМ) — віднімання P у BL-20. Спринт 4.
  */
 @Tag("unit")
 @DisplayName("LoanCalculator — BL-10, BL-20, BL-30, BL-80")
@@ -31,7 +31,6 @@ class LoanCalculatorTest {
         calc = new LoanCalculator();
     }
 
-    // На v1 червоний (2 набори): MOD-02
     @ParameterizedTest(name = "BL-10: P={0}, r={1}, n={2} → A={3}")
     @CsvSource({
             "100000.00, 12, 12, 8884.88",
@@ -62,7 +61,6 @@ class LoanCalculatorTest {
         assertEquals(new BigDecimal(expected), actual);
     }
 
-    // На v1 червоний (3 набори з n = 3): MOD-01
     @ParameterizedTest(name = "BL-30: межа приймається — P={0}, r={1}, n={2}")
     @CsvSource({
             "1000.00, 5, 3",
@@ -157,20 +155,22 @@ class LoanCalculatorTest {
         assertEquals(expected, actual);
     }
 
+    // ---------- Автор: Пузіков Костянтин (СМ), спринт 4 ----------
+
     @Test
-    @DisplayName("BL-20: переплата віднімає саме P — сума без копійок 1000 → 66.20 зі шкалою 2")
+    @DisplayName("BL-20: P=1000, r=5, n=3 → переплата 8.33 — від A·n віднімається саме P")
     void totalInterestSubtractsPrincipalExactly() {
-        // arrange: r = 12 % (i = 0.01 точно) і n = 12 — поза зоною MOD-01 і MOD-02;
-        // A = 88.85 за BL-10, переплата = 88.85 · 12 − 1000 = 66.20
+        // arrange: P без копійок (шкала 0) — віднімається саме P, а не сума з іншою шкалою.
+        // За BL-10 A = 336.11 (i = 5/12/100 без проміжного округлення); переплата = 336.11 · 3 − 1000 = 8.33
         BigDecimal principal = new BigDecimal("1000");
+        BigDecimal expected = new BigDecimal("8.33");
 
-        // act
-        BigDecimal actual = calc.totalInterest(principal, new BigDecimal("12"), 12);
+        // act: assertDoesNotThrow — щоб виняток на межі n = 3 (MOD-01) був падінням, а не Error
+        BigDecimal actual = assertDoesNotThrow(
+                () -> calc.totalInterest(principal, new BigDecimal("5"), 3),
+                "n = 3 — допустима межа BL-30");
 
-        // assert
-        assertAll(
-                () -> assertEquals(new BigDecimal("66.20"), actual),
-                () -> assertEquals(2, actual.scale(), "результат має рівно два знаки після коми")
-        );
+        // assert — на v1 червоний: MOD-01 (n = 3), після його виправлення — MOD-02 (r = 5 не кратна 12)
+        assertEquals(expected, actual);
     }
 }
