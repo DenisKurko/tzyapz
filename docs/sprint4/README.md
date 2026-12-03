@@ -20,8 +20,10 @@
 Усі команди виконуються з теки `docs/sprint4/`, де лежить `pom.xml`:
 
 ```bash
-git clone <url-репозиторію>
-cd <репозиторій>/docs/sprint4
+git clone https://github.com/DenisKurko/tzyapz.git
+cd tzyapz
+git switch sprint4                               # до злиття в master тека docs/sprint4 є лише в цій гілці
+cd docs/sprint4
 mvn clean test                                   # усі юніт-тести (тег ui виключено в pom.xml)
 mvn test -Dtest=LoanCalculatorTest               # один клас
 mvn test -Dtest='LoanCalculatorTest#monthlyPaymentOutOfBoundsThrows'   # один метод
@@ -32,6 +34,9 @@ mvn test -DexcludedGroups=none -Dtest='ParaBankUiTest#registerNewCustomer' -Dhea
 
 UI-тести працюють з публічним demo https://parabank.parasoft.com/parabank/ і потребують інтернету та Chrome.
 Кожен тест реєструє нового клієнта з унікальним логіном (до 20 символів, латиницею).
+
+Попередження `Unable to find CDP implementation matching 158` у виводі UI-тестів можна ігнорувати: Selenium 4.21.0
+не має модуля DevTools для Chrome 158, але тести DevTools не використовують, і на результат це не впливає.
 
 ## Очікуваний результат на модулі v1
 
@@ -103,7 +108,7 @@ sprint4/
 
 | Роль | ПІБ | Тести (рядки матриці) |
 |---|---|---|
-| Керівник тестування (КТ) | `<ПІБ>` | — |
+| Керівник тестування (КТ) | Курко Денис | — |
 | Тест-аналітик (ТА) | Лук'яненко Арсеній | 1, 2, 3, 19, 20 |
 | Інженер з тестування (ІТ) | Прудиус Олександр | 14, 15, 16; `ParaBankUiTest`; `sprint4-IT.side` |
 | Скрам-майстер / рецензент (СМ) | Пузіков Костянтин | 7–10, 22 |
