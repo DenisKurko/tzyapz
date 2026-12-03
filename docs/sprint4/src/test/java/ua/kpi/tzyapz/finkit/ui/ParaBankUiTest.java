@@ -158,14 +158,17 @@ class ParaBankUiTest {
         // act
         driver.findElement(By.cssSelector("input[value='Log In']")).click();
 
-        // assert — 19.11.2026 demo показувало внутрішню помилку: BUG-021
-        WebElement rightPanel = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("rightPanel")));
-        wait.until(d -> d.findElement(By.id("rightPanel")).getText().contains("Error"));
+        // assert — чекаємо будь-яку відповідь: повідомлення про помилку або вхід у кабінет.
+        // 04.12.2026 червоний: вхід у кабінет «John Smith» — BUG-001 (спринт 3); 19.11.2026 — внутрішня помилка, BUG-021
+        wait.until(d -> d.findElement(By.id("rightPanel")).getText().contains("Error")
+                || !d.findElements(By.linkText("Log Out")).isEmpty());
+        String panel = driver.findElement(By.id("rightPanel")).getText();
+        String leftPanel = driver.findElement(By.id("leftPanel")).getText();
         assertAll("TC-014",
-                () -> assertTrue(rightPanel.getText().contains("The username and password could not be verified."),
-                        "Очікуване повідомлення F-20, фактично: " + rightPanel.getText()),
+                () -> assertTrue(panel.contains("The username and password could not be verified."),
+                        "Очікуване повідомлення F-20, фактично: " + panel),
                 () -> assertTrue(driver.findElements(By.linkText("Log Out")).isEmpty(),
-                        "Меню кабінету не повинно з'являтися при хибному паролі")
+                        "Вхід із хибним паролем виконано: " + leftPanel + " | " + driver.getCurrentUrl())
         );
     }
 
@@ -303,6 +306,7 @@ class ParaBankUiTest {
         wait.until(ExpectedConditions.elementToBeClickable(By.cssSelector("a[href*='overview.htm']"))).click();
         Map<String, BigDecimal> balancesAfter = readAccountBalances();
 
+        // 04.12.2026 червоний: оплату підтверджено, сума не списана — BUG-002 (спринт 3)
         assertEquals(
                 balanceBefore.subtract(paymentAmount),
                 balancesAfter.get(sourceAccountId),

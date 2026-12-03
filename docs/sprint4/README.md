@@ -49,13 +49,15 @@ UI-тести працюють з публічним demo https://parabank.paras
 | `TransferValidatorTest.validateAllowsValidAndBoundaryTransfers` (набір 50 000.00) | BL-40 | MOD-05 |
 | `TransferValidatorTest.validateChecksBothIbansFormatOffline` | BL-50 | MOD-06 |
 
-UI-тести (`-DexcludedGroups=none`) на demo ParaBank, стан 01.12.2026:
+UI-тести (`-DexcludedGroups=none`) працюють зі спільним demo ParaBank, стан якого змінюється між днями, тому набір червоних UI-тестів може відрізнятися від прогону до прогону. Кожен червоний UI-тест відповідає зареєстрованому дефекту demo:
 
-| Червоний UI-тест | Тест-кейс | Звіт |
-|---|---|---|
-| `ParaBankUiTest.emptyLastNameShowsErrorAndKeepsValues` | TC-005 (U-20) | BUG-016 (спринт 3) |
-| `ParaBankUiTest.searchByDateRange` | TC-026 (F-90) | BUG-012 (спринт 3) |
-| `ParaBankUiTest.loanRequestWithTwentyPercentDownPaymentIsApproved` | TC-028 (F-110) | BUG-024 |
+| UI-тест | Тест-кейс | Звіт | Коли червоний |
+|---|---|---|---|
+| `ParaBankUiTest.emptyLastNameShowsErrorAndKeepsValues` | TC-005 (U-20) | BUG-016 (спринт 3) | 01.12, 04.12 |
+| `ParaBankUiTest.loginWithWrongPasswordShowsError` | TC-014 (F-20) | BUG-001 (спринт 3) | 04.12 |
+| `ParaBankUiTest.payBillToNewPayee` | TC-024 (F-80) | BUG-002 (спринт 3) | 04.12 |
+| `ParaBankUiTest.searchByDateRange` | TC-026 (F-90) | BUG-012 (спринт 3) | 01.12, 04.12 |
+| `ParaBankUiTest.loanRequestWithTwentyPercentDownPaymentIsApproved` | TC-028 (F-110) | BUG-024 | 01.12 |
 
 Звіти про дефекти модуля і нові дефекти demo: `docs/defect-drafts.md`; вкладення — `docs/attachments/`.
 
