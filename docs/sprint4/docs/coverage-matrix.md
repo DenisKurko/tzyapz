@@ -9,8 +9,8 @@
 | Роль | Тестів | Тест-класи | Рецензент |
 |---|---:|---|---|
 | Тест-аналітик (ТА) | 5 | `LoanCalculatorTest`, `AccountLedgerTest` | СМ |
-| Аудитор-опонент (АО) | 15 | `LoanCalculatorTest`, `AccountLedgerTest`, `TransferValidatorTest` | СМ |
-| Скрам-майстер / рецензент (СМ) | 0 | — (рядки 7–10, 22 виконав АО) | — |
+| Аудитор-опонент (АО) | 10 | `LoanCalculatorTest`, `AccountLedgerTest`, `TransferValidatorTest` | СМ |
+| Скрам-майстер / рецензент (СМ) | 5 | `TransferValidatorTest` (7–10), `LoanCalculatorTest` (22); перші версії 7–10, 22 — АО, 01.12 | АО |
 | Керівник тестування (КТ) | 0 | — (рядки 11–13 виконав АО) | — |
 | Інженер з тестування (ІТ) | 3 | `AccountLedgerTest` (рядок 21 виконав АО, рядок 24 вилучено) | СМ |
 | **Разом** | **23** | норматив ≥20 для п'яти осіб | |
@@ -25,10 +25,10 @@
 | 4 | `BL-30` | `LoanCalculatorTest` | `monthlyPaymentOutOfBoundsThrows` | @ParameterizedTest, @CsvSource | Поза межами → IllegalArgumentException: P 999.99 і 1000000.01 · n 2 і 61 · r 4.99 і 40.01 | АО | СМ | Прогін 01.12: зелений |
 | 5 | `BL-30` | `LoanCalculatorTest` | `totalInterestOutOfBoundsThrows` | @ParameterizedTest, @CsvSource | Те саме для totalInterest: P 999.99 / 1000000.01 · n 2 / 61 · r 4.99 / 40.01 | АО | СМ | Прогін 01.12: зелений |
 | 6 | `BL-80` | `LoanCalculatorTest` | `loanMethodsRejectNullArguments` | @Test, assertAll | null для principal і annualRatePercent в обох методах → IllegalArgumentException | АО | СМ | Прогін 01.12: зелений |
-| 7 | `BL-40` | `TransferValidatorTest` | `validateAllowsValidAndBoundaryTransfers` | @ParameterizedTest, @CsvSource | Дозволено: звичайний переказ, amount 0.01, amount == balance, todaySpent + amount = 49999.99 і 50000.00 → порожній список | АО | КТ | Прогін 01.12: **червоний → MOD-05** |
-| 8 | `BL-40` | `TransferValidatorTest` | `validateRejectsNonPositiveAmount` | @ParameterizedTest, @ValueSource | 0.00, -0.01, -100.00 → AMOUNT_NOT_POSITIVE | АО | КТ | Прогін 01.12: зелений |
-| 9 | `BL-40` | `TransferValidatorTest` | `validateRejectsAmountAboveBalance` | @Test | amount = balance + 0.01 (5000.01 при 5000.00) → INSUFFICIENT_FUNDS | АО | КТ | Прогін 01.12: зелений |
-| 10 | `BL-40` | `TransferValidatorTest` | `validateRejectsDailyLimitExceeded` | @ParameterizedTest, @CsvSource | todaySpent + amount = 50000.01 (40000.00 + 10000.01; 0.00 + 50000.01) → DAILY_LIMIT_EXCEEDED | АО | КТ | Прогін 01.12: зелений |
+| 7 | `BL-40` | `TransferValidatorTest` | `validateAllowsValidAndBoundaryTransfers` | @ParameterizedTest, @CsvSource | Дозволено: звичайний переказ, amount 0.01, amount == balance, todaySpent + amount = 49999.99 і 50000.00 → порожній список | СМ | АО | Прогін 01.12: **червоний → MOD-05** |
+| 8 | `BL-40` | `TransferValidatorTest` | `validateRejectsNonPositiveAmount` | @ParameterizedTest, @ValueSource | 0.00, -0.01, -100.00 → AMOUNT_NOT_POSITIVE | СМ | АО | Прогін 01.12: зелений |
+| 9 | `BL-40` | `TransferValidatorTest` | `validateRejectsAmountAboveBalance` | @Test | amount = balance + 0.01 (5000.01 при 5000.00) → INSUFFICIENT_FUNDS | СМ | АО | Прогін 01.12: зелений |
+| 10 | `BL-40` | `TransferValidatorTest` | `validateRejectsDailyLimitExceeded` | @ParameterizedTest, @CsvSource | todaySpent + amount = 50000.01 (40000.00 + 10000.01; 0.00 + 50000.01) → DAILY_LIMIT_EXCEEDED | СМ | АО | Прогін 01.12: зелений |
 | 11 | `BL-40` | `TransferValidatorTest` | `validateRejectsSameAccountAndCollectsMultipleErrors` | @Test, assertAll | Однакові IBAN → SAME_ACCOUNT; кілька порушень одночасно → усі коди в списку | АО | СМ | Прогін 01.12: зелений |
 | 12 | `BL-50` | `TransferValidatorTest` | `isValidIbanChecksUaFormatBoundaries` | @ParameterizedTest, @CsvSource | true: UA і 27 цифр. false: 26 і 28 цифр, ua малими, PL, літери, пробіли, порожній рядок, null | АО | СМ | Прогін 01.12: зелений |
 | 13 | `BL-50, BL-60` | `TransferValidatorTest` | `validateChecksBothIbansFormatOffline` | @Test, assertAll | Невалідний from → INVALID_FROM_IBAN; невалідний to → INVALID_TO_IBAN; формально правильні, але вигадані IBAN приймаються (BL-60: лише формат, без реєстру) | АО | СМ | Прогін 01.12: **червоний → MOD-06** |
@@ -40,9 +40,21 @@
 | 19 | `BL-75` | `AccountLedgerTest` | `historyPreservesOldestFirstOrderAndExcludesRejected` | @Test, assertAll | deposit 100.00 → withdraw 40.25 → відхилене withdraw 100.00: 2 записи, порядок від найстарішої, точні type, amount і balanceAfter, список незмінюваний | ТА | СМ | Прогін 01.12: **червоний → MOD-03** |
 | 20 | `BL-80` | `AccountLedgerTest` | `nullAmountsThrowIllegalArgumentAndKeepState` | @Test, assertAll | deposit(null) і withdraw(null) → IllegalArgumentException, баланс та історія незмінні | ТА | СМ | Прогін 01.12: зелений |
 | 21 | `BL-70` | `AccountLedgerTest` | `depositAndWithdrawSequenceKeepsBalanceConsistent` | @Test, assertAll | deposit 500.00 → withdraw 200.00 → withdraw 100.50: баланс 199.50, три записи з правильним balanceAfter | АО | СМ | Прогін 01.12: зелений |
-| 22 | `BL-20` | `LoanCalculatorTest` | `totalInterestSubtractsPrincipalExactly` | @Test | P = 1000 без копійок; r 12; n 12 → 66.20, шкала 2 (r кратна 12 і n = 12 — поза MOD-01 і MOD-02) | АО | КТ | Прогін 01.12: зелений |
+| 22 | `BL-20` | `LoanCalculatorTest` | `totalInterestSubtractsPrincipalExactly` | @Test | P = 1000 без копійок; r 5; n 3 → 8.33 (A = 336.11). Зауваження рецензента R3 | СМ | АО | **червоний → MOD-01** (версія СМ, 02.12) |
 | 23 | `BL-20` | `LoanCalculatorTest` | `totalInterestMatchesTestPlanControlExample` | @Test | Контрольний приклад плану тестування: 100000; 20; 12 → переплата 11161.40 (A = 9263.45). Ставка не кратна 12, тож видно зміщення з BL-10 | АО | СМ | Прогін 01.12: **червоний → MOD-02** |
 | 24 | `BL-70` | `AccountLedgerTest` | `withdrawAtExactBalanceSucceeds` | @Test, assertAll | Зняття суми, що дорівнює балансу, дозволене (amount ≤ balance), баланс стає 0.00 | ІТ | СМ | Вилучено: дублює рядок 16 |
+
+## Рецензування за чек-листом 5.3
+
+| № | Де | Зауваження | Пункт 5.3 | Хто виправив | Стан |
+|---|---|---|---|---|---|
+| R1 | `AccountLedgerTest` (ІТ), рядок 16 | Дефект проявлявся як Error (неочікуваний виняток), а не Failure | 5, 8 | АО: `assertDoesNotThrow` | виправлено 01.12 |
+| R2 | рядок 24 (ІТ) | Дублює рядок 16 | 6 | вилучено з матриці | виправлено 01.12 |
+| R3 | `LoanCalculatorTest.totalInterestSubtractsPrincipalExactly` (рядок 22) | Дані 1000; 5; 3: n = 3 падає через MOD-01, а після його виправлення r = 5 (не кратна 12) — через MOD-02; правило «віднімається саме P» ізольовано не перевіряється. Рекомендовано r = 12, n = 12 (→ 66.20) | 1, 2 | — (рішення автора) | відкрите; тест лишається червоним і прив'язаний до MOD-01 |
+| R4 | `TransferValidatorTest` (СМ), коміт 02.12 | Файл замінено завантаженням через вебінтерфейс: випадково видалено рядки 11–13 (у т. ч. єдиний тест MOD-06) | 8 | АО: рядки 11–13 відновлено | виправлено 04.12 |
+| R5 | `TransferValidatorTest` (СМ), рядок 7 | Коментар «червоний: MOD-04» — має бути MOD-05 | 8 | АО | виправлено 04.12 |
+| R6 | `LoanCalculatorTest` (ТА), рядки 1, 3 | Немає ID звіту біля червоних тестів (у коміті 02.12 коментарі зникли вдруге) | 8 | АО | виправлено 01.12, 04.12 |
+| R7 | `ParaBankUiTest` (ІТ) | TC-005, TC-026, TC-028 не відповідали кейсам спринта 3; TC-020 переказував у мінус; не headless | 1, 7 | АО | виправлено 01.12 |
 
 ## Результат прогону 01.12.2026
 

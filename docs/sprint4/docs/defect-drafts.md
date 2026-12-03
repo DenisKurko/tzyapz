@@ -7,7 +7,7 @@
 ## MOD-01 — Нижня межа строку кредиту 3 місяці відхиляється
 
 **Severity:** Major · **Priority:** P3 · **Status:** New
-**Linked:** тест `LoanCalculatorTest.loanMethodsAcceptInclusiveBoundaries`; вимога BL-30
+**Linked:** тести `LoanCalculatorTest.loanMethodsAcceptInclusiveBoundaries`, `LoanCalculatorTest.totalInterestSubtractsPrincipalExactly`; вимога BL-30
 
 ### Description
 BL-30: обидва методи `LoanCalculator` приймають `n` у межах 3..60 місяців **включно**. У коді

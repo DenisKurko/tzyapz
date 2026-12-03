@@ -31,6 +31,7 @@ class LoanCalculatorTest {
         calc = new LoanCalculator();
     }
 
+    // На v1 червоний (2 набори): MOD-02
     @ParameterizedTest(name = "BL-10: P={0}, r={1}, n={2} → A={3}")
     @CsvSource({
             "100000.00, 12, 12, 8884.88",
@@ -61,6 +62,7 @@ class LoanCalculatorTest {
         assertEquals(new BigDecimal(expected), actual);
     }
 
+    // На v1 червоний (3 набори з n = 3): MOD-01
     @ParameterizedTest(name = "BL-30: межа приймається — P={0}, r={1}, n={2}")
     @CsvSource({
             "1000.00, 5, 3",

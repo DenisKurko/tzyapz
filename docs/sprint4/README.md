@@ -43,6 +43,7 @@ UI-тести працюють з публічним demo https://parabank.paras
 | `LoanCalculatorTest.loanMethodsAcceptInclusiveBoundaries` (3 набори з n = 3) | BL-30 | MOD-01 |
 | `LoanCalculatorTest.monthlyPaymentCalculatesAndRoundsHalfUp` (2 набори) | BL-10 | MOD-02 |
 | `LoanCalculatorTest.totalInterestMatchesTestPlanControlExample` | BL-20 | MOD-02 |
+| `LoanCalculatorTest.totalInterestSubtractsPrincipalExactly` (n = 3) | BL-20, BL-30 | MOD-01 |
 | `AccountLedgerTest.historyPreservesOldestFirstOrderAndExcludesRejected` | BL-75 | MOD-03 |
 | `AccountLedgerTest.withdrawWithinAndAtExactBalanceSucceeds` | BL-70 | MOD-04 |
 | `TransferValidatorTest.validateAllowsValidAndBoundaryTransfers` (набір 50 000.00) | BL-40 | MOD-05 |
@@ -103,5 +104,5 @@ sprint4/
 | Керівник тестування (КТ) | `<ПІБ>` | — |
 | Тест-аналітик (ТА) | Лук'яненко Арсеній | 1, 2, 3, 19, 20 |
 | Інженер з тестування (ІТ) | Прудиус Олександр | 14, 15, 16; `ParaBankUiTest`; `sprint4-IT.side` |
-| Скрам-майстер / рецензент (СМ) | `<ПІБ>` | — |
-| Аудитор-опонент (АО) | Майоров Антон | 4–13, 17, 18, 21, 22, 23 |
+| Скрам-майстер / рецензент (СМ) | Пузіков Костянтин | 7–10, 22 |
+| Аудитор-опонент (АО) | Майоров Антон | 4, 5, 6, 11, 12, 13, 17, 18, 21, 23; рецензування (матриця, R1–R7) |
