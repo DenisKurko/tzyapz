@@ -75,5 +75,5 @@
 | 04.12.2026, 00:45 | `sprint4` після злиття `CM-sprint4` | `mvn clean test -DexcludedGroups=none` | 74 / 14 / 1 — Error у TC-014 (тест чекав лише на повідомлення про помилку); виправлено; TC-024 → BUG-002 підтверджено вручну |
 | 04.12.2026, 00:53 | `sprint4` | `mvn clean test -DexcludedGroups=none` | 74 / 15 / 0 — UI: TC-005, TC-014, TC-024, TC-026; підсумковий прогін до рецензії рев'ю |
 | 10.12.2026, 09:26 | `master`, R3 і зміни даних UI-тестів (TC-016, 018, 020, 024) | `mvn clean test -DexcludedGroups=none` | 74 / 13 / 1, Skipped 1 — нові перевірки TC-016 (Error, розбір Total) і TC-020 (переказ 200.00 при балансі 100.00) не працюють на поточному demo; зміни відкликано |
-| 10.12.2026, 9:33: | `master`, R3 | `mvn clean test -DexcludedGroups=none` | 74 / 12 / 1, Skipped 1 — Error у TC-014 (`StaleElementReferenceException`); R9 |
+| 10.12.2026, 09:33 | `master`, R3 | `mvn clean test -DexcludedGroups=none` | 74 / 12 / 1, Skipped 1 — Error у TC-014 (`StaleElementReferenceException`); R9 |
 | 10.12.2026, 09:37 | `master`, R3, R9 (лише TC-014) | `mvn clean test -DexcludedGroups=none` | 74 / 12 / 1, Skipped 1 — Error у TC-013 (`StaleElementReferenceException`); R9 поширено на TC-004, 013, 024 |
