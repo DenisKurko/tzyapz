@@ -6,6 +6,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
+import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -57,6 +58,8 @@ class ParaBankUiTest {
         options.addArguments("--window-size=1280,900");
         driver = new ChromeDriver(options);
         wait = new WebDriverWait(driver, TIMEOUT);
+        // Під час переходу сторінки demo перемальовує панелі: застарілий елемент — не результат перевірки (R9)
+        wait.ignoring(StaleElementReferenceException.class);
     }
 
     @AfterEach
@@ -77,12 +80,11 @@ class ParaBankUiTest {
         fillRegistrationForm(username, password);
         driver.findElement(By.cssSelector("input[value='Register']")).click();
 
-        WebElement rightPanel = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("rightPanel")));
-        wait.until(ExpectedConditions.textToBePresentInElement(
-                rightPanel, "Your account was created successfully"));
+        wait.until(ExpectedConditions.textToBePresentInElementLocated(
+                By.id("rightPanel"), "Your account was created successfully"));
         WebElement logOutLink = wait.until(ExpectedConditions.visibilityOfElementLocated(By.linkText("Log Out")));
 
-        assertTrue(rightPanel.getText().contains("Your account was created successfully"));
+        assertTrue(driver.findElement(By.id("rightPanel")).getText().contains("Your account was created successfully"));
         assertTrue(logOutLink.isDisplayed());
     }
 
@@ -134,9 +136,10 @@ class ParaBankUiTest {
         driver.findElement(By.cssSelector("input[name='password']")).sendKeys(creds.password());
         driver.findElement(By.cssSelector("input[value='Log In']")).click();
 
-        WebElement leftPanel = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("leftPanel")));
+        // спершу чекаємо сторінку кабінету, потім шукаємо панель: #leftPanel є і на сторінці входу (R9)
         wait.until(ExpectedConditions.visibilityOfElementLocated(By.linkText("Log Out")));
         wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("accountTable")));
+        WebElement leftPanel = driver.findElement(By.id("leftPanel"));
 
         assertTrue(leftPanel.getText().contains("Welcome"),
                 "У лівому меню має бути привітання 'Welcome'");
@@ -298,8 +301,8 @@ class ParaBankUiTest {
 
         driver.findElement(By.cssSelector("input[value='Send Payment']")).click();
 
-        WebElement rightPanel = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("rightPanel")));
-        wait.until(ExpectedConditions.textToBePresentInElement(rightPanel, "Bill Payment Complete"));
+        wait.until(ExpectedConditions.textToBePresentInElementLocated(By.id("rightPanel"), "Bill Payment Complete"));
+        WebElement rightPanel = driver.findElement(By.id("rightPanel"));
         assertTrue(rightPanel.getText().contains("Bill Payment Complete"));
         assertTrue(rightPanel.getText().contains("50.00"));
 

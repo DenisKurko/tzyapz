@@ -7,7 +7,7 @@
 ## MOD-01 — Нижня межа строку кредиту 3 місяці відхиляється
 
 **Severity:** Major · **Priority:** P3 · **Status:** New
-**Linked:** тести `LoanCalculatorTest.loanMethodsAcceptInclusiveBoundaries`, `LoanCalculatorTest.totalInterestSubtractsPrincipalExactly`; вимога BL-30
+**Linked:** тест `LoanCalculatorTest.loanMethodsAcceptInclusiveBoundaries`; вимога BL-30 (до 10.12 — також `totalInterestSubtractsPrincipalExactly`; після R3 його дані не зачіпають межу n = 3)
 
 ### Description
 BL-30: обидва методи `LoanCalculator` приймають `n` у межах 3..60 місяців **включно**. У коді
@@ -193,6 +193,7 @@ Priority P2: блокує TC-028 і юзабіліті-кейс TC-041 (пода
 
 **Відтворюваність: нестабільна.** 01.12.2026 — відтворено автотестом і вручну (внесок 200.00 і 0.00).
 04.12.2026 — TC-028 пройшов: заявку 1000.00 / 200.00 схвалено (стартовий баланс demo цього дня знову 515.50).
+10.12.2026 — TC-028 пропущено: стартовий баланс demo 100.00, внесок 200.00 неможливий.
 Умову прояву встановити не вдалося: стан спільного demo змінюється між днями, а Admin Page змінювати заборонено (п. 5.4).
 
 ### Steps to reproduce
@@ -225,10 +226,10 @@ https://parabank.parasoft.com/parabank/, стан на 01.12.2026; Chrome for Te
 
 | Звіт | UI-тест (кейс) | Дата | Що показав тест |
 |---|---|---|---|
-| BUG-001 | `loginWithWrongPasswordShowsError` (TC-014) | 04.12.2026 | Логін нового клієнта, пароль `wrong_pass123` → `overview.htm`, «Welcome John Smith» (вхід у чужий кабінет). 01.12.2026 — не відтворювався (тест зелений) |
-| BUG-002 | `payBillToNewPayee` (TC-024) | 04.12.2026 | «Bill Payment … in the amount of $50.00 … was successful», баланс рахунку лишився 515.50 замість 465.50. Підтверджено вручну: рахунок 41982, $515.50 до і після оплати. 01.12.2026 — не відтворювався |
-| BUG-012 | `searchByDateRange` (TC-026) | 01.12, 04.12.2026 | «Invalid date format» на ДД.ММ.РРРР |
-| BUG-016 | `emptyLastNameShowsErrorAndKeepsValues` (TC-005) | 01.12, 04.12.2026 | Password і Confirm очищаються після помилки валідації |
+| BUG-001 | `loginWithWrongPasswordShowsError` (TC-014) | 04.12.2026 | Логін нового клієнта, пароль `wrong_pass123` → `overview.htm`, «Welcome John Smith» (вхід у чужий кабінет). 01.12.2026 і 10.12.2026 — не відтворювався (тест зелений) |
+| BUG-002 | `payBillToNewPayee` (TC-024) | 04.12.2026 | «Bill Payment … in the amount of $50.00 … was successful», баланс рахунку лишився 515.50 замість 465.50. Підтверджено вручну: рахунок 41982, $515.50 до і після оплати. 01.12.2026 і 10.12.2026 — не відтворювався |
+| BUG-012 | `searchByDateRange` (TC-026) | 01.12, 04.12, 10.12.2026 | «Invalid date format» на ДД.ММ.РРРР |
+| BUG-016 | `emptyLastNameShowsErrorAndKeepsValues` (TC-005) | 01.12, 04.12, 10.12.2026 | Password і Confirm очищаються після помилки валідації |
 
 BUG-001 і BUG-002 у спринті 3 мали статус «нестабільний» і відтворювались лише 09.11.2026; автотест відтворив обидва, отже дефекти лишаються актуальними для повторної перевірки в спринті 5.
 

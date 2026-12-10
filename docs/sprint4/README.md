@@ -39,7 +39,7 @@
 | BL | Правило | Тестів | Червоні → звіт |
 |---|---|---:|---|
 | BL-10 | Ануїтетний платіж, HALF_UP | 1 | MOD-02 |
-| BL-20 | Переплата A·n − P | 3 | MOD-02, MOD-01 (рядок 22) |
+| BL-20 | Переплата A·n − P | 3 | MOD-02 |
 | BL-30 | Межі P, n, r включно | 3 | MOD-01 |
 | BL-40 | Сума, баланс, денний ліміт, однакові рахунки | 5 | MOD-05 |
 | BL-50, BL-60 | Формат IBAN обох рахунків, лише формат | 2 | MOD-06 |
@@ -51,26 +51,26 @@
 
 ### 2.3. UI-сценарії
 
-| Тест-кейс | Сценарій | Стан 04.12.2026 |
+| Тест-кейс | Сценарій | Стан 10.12.2026 |
 |---|---|---|
 | TC-004 | Реєстрація нового клієнта | зелений |
 | TC-005 | Реєстрація з порожнім «Прізвище» | червоний → BUG-016 |
 | TC-013 | Вхід з коректними даними | зелений |
-| TC-014 | Вхід з недійсним паролем | червоний → BUG-001 |
+| TC-014 | Вхід з недійсним паролем | зелений (04.12 — червоний → BUG-001) |
 | TC-016 | Огляд рахунків і рядок Total | зелений |
 | TC-018 | Відкриття ощадного рахунку | зелений |
 | TC-020 | Переказ між власними рахунками | зелений |
-| TC-024 | Оплата рахунку (Bill Pay) | червоний → BUG-002 |
+| TC-024 | Оплата рахунку (Bill Pay) | зелений (04.12 — червоний → BUG-002) |
 | TC-026 | Пошук операцій за діапазоном дат | червоний → BUG-012 |
-| TC-028 | Заявка на кредит 1000.00 / 200.00 | зелений (01.12 — червоний → BUG-024) |
+| TC-028 | Заявка на кредит 1000.00 / 200.00 | пропущено: передумова «≥ 200.00 на рахунку», demo дає 100.00 (04.12 — зелений; 01.12 — червоний → BUG-024) |
 
 Сценарій Selenium IDE: TC-004, `selenium-ide/sprint4-IT.side` (Selenium IDE 4.1.0-beta.3), експорт Java — `selenium-ide/export/`.
 
 ### 2.4. Підсумок Surefire
 
-`mvn clean test -DexcludedGroups=none`, 04.12.2026: **Tests run: 74, Failures: 15, Errors: 0, Skipped: 0**.
-Юніт-тести — 64 запуски, 11 падінь (MOD-01 … MOD-06); UI-тести — 10 запусків, 4 падіння (дефекти demo спринта 3).
-Відтворено «з нуля» за README тим самим результатом (`audit.md`). Повний протокол — `docs/surefire-summary.md`.
+`mvn clean test -DexcludedGroups=none`, 10.12.2026: **Tests run: 74, Failures: 12, Errors: 0, Skipped: 1**.
+Юніт-тести — 64 запуски, 10 падінь (MOD-01 … MOD-06); UI-тести — 10 запусків, 2 падіння (дефекти demo спринта 3), 1 пропущено (TC-028).
+04.12.2026 (74 / 15 / 0) проєкт відтворено «з нуля» за README (`audit.md`). Повний протокол — `docs/surefire-summary.md`.
 
 ### 2.5. Дефекти модуля v1
 
@@ -83,7 +83,7 @@
 | MOD-05 | BL-40 | `TransferValidatorTest.validateAllowsValidAndBoundaryTransfers` | Normal | переказ рівно до ліміту 50 000 відхиляється |
 | MOD-06 | BL-50 | `TransferValidatorTest.validateChecksBothIbansFormatOffline` | Major | IBAN одержувача не перевіряється |
 
-Нові дефекти demo: BUG-024 (заявка на кредит → 500, нестабільний). Повторно відтворено дефекти спринта 3: BUG-001, BUG-002, BUG-012, BUG-016.
+Нові дефекти demo: BUG-024 (заявка на кредит → 500, нестабільний). Повторно відтворено дефекти спринта 3: BUG-012, BUG-016 (01.12, 04.12, 10.12); BUG-001, BUG-002 (04.12; 10.12 не відтворилися).
 
 ### 2.6. Висновок про стан модуля v1
 
@@ -131,14 +131,13 @@ UI-тести працюють з публічним demo https://parabank.paras
 ## Очікуваний результат на модулі v1
 
 `BUILD FAILURE` — це очікуваний результат: у модулі є закладені дефекти, і тести, що їх фіксують, лишаються
-червоними до виправлення у v2 (спринт 5). Інших падінь і `Errors` бути не повинно.
+червоними до виправлення у v2 (спринт 5). Інших падінь і `Errors` бути не повинно. UI-тест TC-028 пропускається (`Skipped`), якщо на рахунку нового клієнта demo менше 200.00.
 
 | Червоний тест | Вимога | Звіт |
 |---|---|---|
 | `LoanCalculatorTest.loanMethodsAcceptInclusiveBoundaries` (3 набори з n = 3) | BL-30 | MOD-01 |
 | `LoanCalculatorTest.monthlyPaymentCalculatesAndRoundsHalfUp` (2 набори) | BL-10 | MOD-02 |
 | `LoanCalculatorTest.totalInterestMatchesTestPlanControlExample` | BL-20 | MOD-02 |
-| `LoanCalculatorTest.totalInterestSubtractsPrincipalExactly` (n = 3) | BL-20, BL-30 | MOD-01 |
 | `AccountLedgerTest.historyPreservesOldestFirstOrderAndExcludesRejected` | BL-75 | MOD-03 |
 | `AccountLedgerTest.withdrawWithinAndAtExactBalanceSucceeds` | BL-70 | MOD-04 |
 | `TransferValidatorTest.validateAllowsValidAndBoundaryTransfers` (набір 50 000.00) | BL-40 | MOD-05 |
@@ -148,11 +147,11 @@ UI-тести (`-DexcludedGroups=none`) працюють зі спільним d
 
 | UI-тест | Тест-кейс | Звіт | Коли червоний |
 |---|---|---|---|
-| `ParaBankUiTest.emptyLastNameShowsErrorAndKeepsValues` | TC-005 (U-20) | BUG-016 (спринт 3) | 01.12, 04.12 |
+| `ParaBankUiTest.emptyLastNameShowsErrorAndKeepsValues` | TC-005 (U-20) | BUG-016 (спринт 3) | 01.12, 04.12, 10.12 |
 | `ParaBankUiTest.loginWithWrongPasswordShowsError` | TC-014 (F-20) | BUG-001 (спринт 3) | 04.12 |
 | `ParaBankUiTest.payBillToNewPayee` | TC-024 (F-80) | BUG-002 (спринт 3) | 04.12 |
-| `ParaBankUiTest.searchByDateRange` | TC-026 (F-90) | BUG-012 (спринт 3) | 01.12, 04.12 |
-| `ParaBankUiTest.loanRequestWithTwentyPercentDownPaymentIsApproved` | TC-028 (F-110) | BUG-024 | 01.12 |
+| `ParaBankUiTest.searchByDateRange` | TC-026 (F-90) | BUG-012 (спринт 3) | 01.12, 04.12, 10.12 |
+| `ParaBankUiTest.loanRequestWithTwentyPercentDownPaymentIsApproved` | TC-028 (F-110) | BUG-024 | 01.12 (10.12 — пропущено) |
 
 Звіти про дефекти модуля і нові дефекти demo: `docs/defect-drafts.md`; вкладення — `docs/attachments/`.
 

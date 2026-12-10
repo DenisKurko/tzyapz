@@ -157,22 +157,21 @@ class LoanCalculatorTest {
         assertEquals(expected, actual);
     }
 
-    // ---------- Автор: Пузіков Костянтин (СМ), спринт 4 ----------
+    // ---------- Автор: Пузіков Костянтин (СМ), спринт 4; дані рядка 22 змінено за R3 (АО, 10.12) ----------
 
     @Test
-    @DisplayName("BL-20: P=1000, r=5, n=3 → переплата 8.33 — від A·n віднімається саме P")
+    @DisplayName("BL-20: P=1000, r=12, n=12 → переплата 66.20 — від A·n віднімається саме P")
     void totalInterestSubtractsPrincipalExactly() {
         // arrange: P без копійок (шкала 0) — віднімається саме P, а не сума з іншою шкалою.
-        // За BL-10 A = 336.11 (i = 5/12/100 без проміжного округлення); переплата = 336.11 · 3 − 1000 = 8.33
+        // r = 12 (місячна ставка рівно 0.01) і n = 12 (не межа BL-30), щоб тест мав одну причину впасти (R3).
+        // За BL-10 A = 88.85; переплата = 88.85 · 12 − 1000 = 66.20
         BigDecimal principal = new BigDecimal("1000");
-        BigDecimal expected = new BigDecimal("8.33");
+        BigDecimal expected = new BigDecimal("66.20");
 
-        // act: assertDoesNotThrow — щоб виняток на межі n = 3 (MOD-01) був падінням, а не Error
-        BigDecimal actual = assertDoesNotThrow(
-                () -> calc.totalInterest(principal, new BigDecimal("5"), 3),
-                "n = 3 — допустима межа BL-30");
+        // act
+        BigDecimal actual = calc.totalInterest(principal, new BigDecimal("12"), 12);
 
-        // assert — на v1 червоний: MOD-01 (n = 3), після його виправлення — MOD-02 (r = 5 не кратна 12)
+        // assert
         assertEquals(expected, actual);
     }
 }
